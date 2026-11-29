@@ -336,8 +336,8 @@ async fn async_read_and_write_run_cleanly_on_tokio() {
 
 #[test]
 fn readonly_importer_handles_android_v1_sql_fixture_idempotently() {
-    let fixture_sql = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../metrolist/desktopApp/src/jvmTest/resources/backup/android-v1.sql");
+    let fixture_sql =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/android-v1.sql");
     let sql = fs::read_to_string(&fixture_sql).expect("android-v1.sql fixture missing");
 
     let dir = TempDir::new().unwrap();
@@ -646,8 +646,7 @@ fn prism_backup_import_reads_fixture_and_blocks_xxe_and_entry_bombs() {
 <map><string name="favorites">[]</string></map>"#;
     assert!(parse_prism_artist_preferences_xml(xxe).is_err());
 
-    let prism_sql_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../metrolist/shared/src/desktopTest/resources/backup/prism.sql");
+    let prism_sql_path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/prism.sql");
     let prism_sql = fs::read_to_string(&prism_sql_path).expect("prism.sql fixture missing");
 
     let dir = TempDir::new().unwrap();
