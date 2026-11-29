@@ -700,8 +700,8 @@ fn staged_representative_migration_and_latency_targets() {
     let dir = TempDir::new().expect("tempdir");
 
     // 1. Test checked-in SQL fixtures from `metrolist` (Android v1 SQLite & Prism v8 archive)!
-    let android_sql_path = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../metrolist/desktopApp/src/jvmTest/resources/backup/android-v1.sql");
+    let android_sql_path =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../metro-core/tests/fixtures/android-v1.sql");
     let android_sql = fs::read_to_string(&android_sql_path).expect("read android-v1.sql fixture");
     let android_db_path = dir.path().join("android_v1.db");
     {
@@ -717,8 +717,8 @@ fn staged_representative_migration_and_latency_targets() {
     assert_eq!(fs::read(&android_db_path).unwrap(), before_android_bytes);
     target_android.verify_integrity().unwrap();
 
-    let prism_sql_path = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../metrolist/shared/src/desktopTest/resources/backup/prism.sql");
+    let prism_sql_path =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../metro-core/tests/fixtures/prism.sql");
     let prism_sql = fs::read_to_string(&prism_sql_path).expect("read prism.sql fixture");
     let prism_db_path = dir.path().join("prism.db");
     {

@@ -27,7 +27,7 @@ use wiremock::{Mock, MockServer, ResponseTemplate};
 
 fn metrolist_resource(rel: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../metrolist/shared/src")
+        .join("tests/fixtures")
         .join(rel)
 }
 
