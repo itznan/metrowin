@@ -1,6 +1,7 @@
 use crate::comparison::{ComparisonConfig, ComparisonReport, compare_fixture_outputs};
 use crate::protocol::{HostEvent, HostEventEnvelope, HostRequest, HostResponse, method_slice};
 use crate::slices::{BackendOwner, MigrationSlice, SliceOwnershipManager};
+use crate::ytdlp::YtDlpStreamResolver;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use metro_core::{
@@ -15,7 +16,6 @@ use metro_services::{
     PlaylistImportService, QueueRadioContext, QueueService, RecognitionConfig, RecognitionRequest,
     RecognitionService, ScrobbleConfig, ScrobbleService,
 };
-use crate::ytdlp::YtDlpStreamResolver;
 use metro_yt::{AuthCredentials, InnerTubeClient};
 use reqwest::Client;
 use serde::Deserialize;

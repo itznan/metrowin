@@ -116,11 +116,20 @@ impl YtDlpStreamResolver {
                 .and_then(|n| n.to_str())
                 .unwrap_or_default();
             let len = std::fs::metadata(&path).ok().map(|m| m.len());
-            return Ok(Self::build_resource(validated_id, filename, mime, None, len));
+            return Ok(Self::build_resource(
+                validated_id,
+                filename,
+                mime,
+                None,
+                len,
+            ));
         }
 
         let exe = Self::find_ytdlp_exe();
-        let watch_url = format!("https://music.youtube.com/watch?v={}", validated_id.as_str());
+        let watch_url = format!(
+            "https://music.youtube.com/watch?v={}",
+            validated_id.as_str()
+        );
         let fmt = Self::format_for(quality);
         let output_tpl = cache_dir
             .join(format!("{}.%(ext)s", validated_id.as_str()))
@@ -260,6 +269,9 @@ mod tests {
             YtDlpStreamResolver::format_for(AudioQuality::Auto),
             "bestaudio[ext=m4a]/bestaudio"
         );
-        assert!(YtDlpStreamResolver::resolve_blocking("bad id with spaces", AudioQuality::Auto).is_err());
+        assert!(
+            YtDlpStreamResolver::resolve_blocking("bad id with spaces", AudioQuality::Auto)
+                .is_err()
+        );
     }
 }
