@@ -1,0 +1,178 @@
+---
+source: crates/metro-core/tests/domain_contracts.rs
+expression: paged
+---
+{
+  "items": [
+    {
+      "kind": "song",
+      "id": "R93xV3v718s",
+      "title": "Test Song",
+      "thumbnail": "https://img.example.invalid/R93xV3v718s.jpg",
+      "artists": [
+        {
+          "id": "UCartist1",
+          "name": "Artist One",
+          "thumbnail": null
+        }
+      ],
+      "album": {
+        "id": "MPREb_album1",
+        "name": "Album One"
+      },
+      "duration_secs": 210,
+      "is_explicit": false,
+      "explicitness": null,
+      "endpoint_params": null,
+      "library_add_token": "add_tok",
+      "library_remove_token": null,
+      "music_video_type": "MUSIC_VIDEO_TYPE_ATV",
+      "is_uploaded": false,
+      "is_local": false,
+      "upload_entity_id": null,
+      "occurrence": {
+        "set_video_id": null,
+        "added_order": null,
+        "local_mapping_id": null,
+        "occurrence_id": null
+      },
+      "podcast_id": null,
+      "year": 2026,
+      "track_number": 1,
+      "total_track_count": 10,
+      "genre": "Electronic",
+      "queue_source_title": null,
+      "play_count_text": "1.2M plays",
+      "is_new": false,
+      "overrides": {
+        "custom_title": null,
+        "custom_artist": null,
+        "canonical_title": null,
+        "canonical_artists": null
+      },
+      "original_queue_item_id": null,
+      "library_added_at": null,
+      "library_updated_at": null,
+      "resume": {
+        "position_ms": null,
+        "progress_percent": null
+      },
+      "is_unavailable": false,
+      "downloaded_at": null
+    },
+    {
+      "kind": "album",
+      "id": "MPREb_alb",
+      "title": "Test Album",
+      "thumbnail": null,
+      "artists": [],
+      "year": "2026",
+      "playlist_id": "OLAK5uy_1",
+      "is_explicit": false,
+      "album_type": "Album",
+      "is_new": true,
+      "song_count": 1,
+      "duration_secs": 210,
+      "playtime_ms": 0,
+      "library_added_at": null,
+      "library_updated_at": null,
+      "is_downloaded": false
+    },
+    {
+      "kind": "artist",
+      "id": "UC0C-w0YjGpqDXGB8IHb662A",
+      "title": "Artist",
+      "thumbnail": "t",
+      "subscribers": "10M",
+      "banner": null,
+      "description": null,
+      "monthly_listeners": "25M",
+      "view_count": null,
+      "radio_endpoint_params": null,
+      "is_subscribed": true,
+      "song_count": 50,
+      "playtime_ms": null,
+      "is_blocked": false,
+      "library_added_at": null,
+      "library_updated_at": null,
+      "channel_id": "UC0C-w0YjGpqDXGB8IHb662A"
+    },
+    {
+      "kind": "playlist",
+      "id": "VLPL123",
+      "title": "My List",
+      "thumbnail": null,
+      "author": "Owner",
+      "song_count": "12",
+      "play_endpoint_params": null,
+      "radio_endpoint_params": null,
+      "is_editable": true,
+      "description": null,
+      "is_local": false,
+      "artwork_thumbnails": [],
+      "playtime_ms": null,
+      "library_added_at": null,
+      "library_updated_at": null,
+      "is_downloaded": false,
+      "custom_thumbnail": null,
+      "author_id": null,
+      "author_thumbnail": null,
+      "view_count": null,
+      "duration_text": null,
+      "subtitle": null
+    },
+    {
+      "kind": "podcast",
+      "id": "MPSP_show1",
+      "title": "Show",
+      "thumbnail": null,
+      "author": "Host",
+      "episode_count": "42",
+      "channel_id": null,
+      "library_added_at": null,
+      "library_updated_at": null
+    },
+    {
+      "kind": "episode",
+      "id": "ep001",
+      "title": "Ep 1",
+      "thumbnail": null,
+      "author": null,
+      "publish_date_text": null,
+      "view_count_text": null,
+      "duration_secs": 600,
+      "description": null,
+      "podcast_id": "MPSP_show1",
+      "saved": true,
+      "playlist_set_video_id": null,
+      "library_added_at": null,
+      "library_updated_at": null,
+      "subtitle": null,
+      "duration_text": "10:00",
+      "resume": {
+        "position_ms": 12000,
+        "progress_percent": 2
+      },
+      "is_unavailable": false
+    },
+    {
+      "kind": "browse",
+      "id": "FEmusic_moods_and_genres",
+      "title": "Moods",
+      "thumbnail": null,
+      "params": "ggMPOg1u",
+      "subtitle": null
+    }
+  ],
+  "ownership": {
+    "kind": "account",
+    "value": "||personal"
+  },
+  "completion": {
+    "status": "has_more",
+    "cursors": [
+      "cont_1"
+    ]
+  },
+  "is_offline": false
+}

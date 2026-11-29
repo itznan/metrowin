@@ -1,0 +1,50 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/metro-core",
+    "crates/metro-yt",
+    "crates/metro-services",
+    "crates/metro-host",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "GPL-3.0-or-later"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace.dependencies]
+metro-core = { path = "crates/metro-core" }
+metro-services = { path = "crates/metro-services" }
+metro-yt = { path = "crates/metro-yt" }
+
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "sync", "time", "macros", "fs", "io-util"] }
+tokio-util = { version = "0.7.20", features = ["rt"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+rusqlite = { version = "0.43.0", features = ["bundled", "backup"] }
+zip = { version = "9.8.2", default-features = false, features = ["deflate"] }
+quick-xml = "0.42.0"
+directories = "6.0.0"
+windows-sys = { version = "0.61.2", features = ["Win32_Security_Cryptography", "Win32_Foundation", "Win32_System_Memory"] }
+thiserror = "2.0.21"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+url = { version = "2.5.9", features = ["serde"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "charset", "http2", "json", "cookies", "gzip", "brotli"] }
+sha1 = "0.11.0"
+regex = "1.13.2"
+rquickjs = "0.15.0"
+base64 = "0.23.1"
+bytes = "1.12.2"
+wiremock = "0.6.5"
+tempfile = "3.27.0"
+proptest = "1.12.0"
+insta = { version = "1.49.0", features = ["json"] }
